@@ -1,56 +1,72 @@
-<div class="view-container">
-    <div class="view-header">
+<section class="view-container">
+    <header class="view-header">
         <div class="header-titles">
-            <h1 class="main-title">Participacion Estudiantil</h1>
-            <p class="sub-title">Registre la participación de estudiantes en actividades institucionales</p>
+            <h1 class="main-title">
+                Participación Estudiantil
+            </h1>
+            <p class="sub-title">
+                Registre la participación de estudiantes en actividades institucionales
+            </p>
         </div>
-    </div>
+    </header>
 
-    <div class="participacion-grid">
-        
-        <div class="card form-card" style="height: fit-content;">
-            <div class="card-header bg-white">
+    <section class="participacion-grid">
+
+        <section class="card form-card" style="height: fit-content;">
+            <header class="card-header bg-white">
                 <i class="fa-solid fa-user-plus icon-blue"></i>
                 <span>Registrar Participación</span>
-            </div>
+            </header>
+
             <form id="form-participacion" class="participacion-form">
                 <div class="form-group">
                     <label>Estudiante</label>
                     <select id="part-estudiante" class="form-control" required></select>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Actividad</label>
                     <select id="part-actividad" class="form-control" required></select>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Tipo de Participación</label>
                     <select id="part-tipo" class="form-control" required>
-                        <option value="" disabled selected>Seleccione tipo</option>
-                        <option value="Participante">Participante</option>
-                        <option value="Organizador">Organizador</option>
-                        <option value="Ponente">Ponente</option>
+                        <option value="" disabled selected>
+                            Seleccione tipo
+                        </option>
+                        <option value="Participante">
+                            Participante
+                        </option>
+                        <option value="Organizador">
+                            Organizador
+                        </option>
+                        <option value="Ponente">
+                            Ponente
+                        </option>
                     </select>
                 </div>
-                
+
                 <div class="form-group">
                     <label>Fecha</label>
                     <input type="date" id="part-fecha" class="form-control" required>
                 </div>
-                
-                <button type="submit" class="btn btn-submit-form" style="background-color: #004fb6;">
-                    <i class="fa-regular fa-circle-check"></i> Registrar Participación
+
+                <button type="submit"class=" btn btn-submit-form" style="background-color:#004fb6;">
+                    <i class="fa-regular fa-circle-check"></i>
+
+                    Registrar Participación
                 </button>
             </form>
-        </div>
+        </section>
 
-        <div class="card table-card">
-            <div class="card-header bg-white">
+        <section class="card table-card">
+            <header class="card-header bg-white">
                 <i class="fa-solid fa-users icon-blue"></i>
                 <span>Registro de Participaciones</span>
-            </div>
-            <div class="table-responsive">
+            </header>
+
+            <section class="table-responsive">
                 <table class="data-table">
                     <thead>
                         <tr>
@@ -61,48 +77,88 @@
                             <th>Acciones</th>
                         </tr>
                     </thead>
-                    <tbody id="tabla-participacion-body"></tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-</div>
 
-<div class="modal-overlay" id="modal-editar-participacion">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-part"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-header">
-            <h3>Editar Participación</h3>
-            <p>Modifique el registro de participación</p>
-        </div>
-        <form id="form-editar-participacion">
-            <input type="hidden" id="edit-part-id">
-            <div class="form-grid">
-                <div class="form-group full-width">
-                    <label>Estudiante</label>
-                    <select id="edit-part-estudiante" required></select>
+                    <tbody id="tabla-participacion-body">
+
+                    </tbody>
+                </table>
+            </section>
+        </section>
+    </section>
+
+
+    <section class="modal-overlay" id="modal-editar-participacion">
+        <section class="modal-content">
+            <button class="btn-close-modal" id="btn-cerrar-x-part">
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <header class="modal-header">
+                <h3>Editar Participación</h3>
+                <p>
+                    Modifique el registro de participación
+                </p>
+            </header>
+
+            <form id="form-editar-participacion">
+                <input type="hidden" id="edit-part-id">
+
+                <div class="form-grid">
+
+                    <div class="form-group full-width">
+                        <label>Estudiante</label>
+                        <select id="edit-part-estudiante" required>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group full-width">
+                        <label>Actividad</label>
+                        <select id="edit-part-actividad" required>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Tipo de Participación</label>
+                        <select id="edit-part-tipo" required>
+
+                            <option value="Participante">
+                                Participante
+                            </option>
+
+                            <option value="Organizador">
+                                Organizador
+                            </option>
+
+                            <option value="Ponente">
+                                Ponente
+                            </option>
+
+                        </select>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="edit-part-fecha" required >
+                    </div>
                 </div>
-                <div class="form-group full-width">
-                    <label>Actividad</label>
-                    <select id="edit-part-actividad" required></select>
-                </div>
-                <div class="form-group">
-                    <label>Tipo de Participación</label>
-                    <select id="edit-part-tipo" required>
-                        <option value="Participante">Participante</option>
-                        <option value="Organizador">Organizador</option>
-                        <option value="Ponente">Ponente</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Fecha</label>
-                    <input type="date" id="edit-part-fecha" required>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-edit-part">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-            </div>
-        </form>
-    </div>
-</div>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-cancel" id="btn-cancelar-edit-part">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Guardar Cambios
+                    </button>
+                </footer>
+                
+            </form>
+        </section>
+    </section>
+</section>

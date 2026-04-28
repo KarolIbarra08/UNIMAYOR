@@ -1,21 +1,21 @@
-const oracledb = require("oracledb");
+const mysql = require('mysql2');
 
 const dbConfig = {
-    user: "UNIMAYOR",
-    password: "1234",
-    connectString: "localhost/XE" // importante para Oracle XE
+    host: 'localhost',
+    user: 'root',
+    password: '1234',
+    database: 'unimayor'
 };
 
-// Función para obtener conexión
-async function getConnection() {
-    try {
-        const connection = await oracledb.getConnection(dbConfig);
-        console.log("✅ Conectado a Oracle");
-        return connection;
-    } catch (err) {
-        console.error("❌ Error de conexión:", err);
-        throw err;
-    }
-}
+const db = mysql.createConnection(dbConfig);
 
-module.exports = getConnection;
+db.connect((err)=>{
+    if(err){
+        console.error(" Error de conexión:", err);
+        return;
+    }
+
+    console.log(" Conectado a MySQL (unimayor)");
+});
+
+module.exports = db;

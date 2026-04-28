@@ -15,9 +15,10 @@ const usuario = require("./usuario");
 
 const app = express();
 
-// MIDDLEWARE
+
 app.use(cors());
 app.use(express.json());
+
 
 // RUTAS
 app.use("/actividades", actividad);
@@ -30,6 +31,8 @@ app.use("/participaciones", participacion);
 app.use("/productos", producto);
 app.use("/redenciones", redencion);
 app.use("/usuarios", usuario);
+
+
 
 // INICIAR SERVIDOR
 app.listen(3000, () => {

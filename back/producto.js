@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
+//OBTENER PRODUCTOS
 router.get("/", (req, res) => {
     db.query("SELECT * FROM Producto", (err, results) => {
         if (err) return res.status(500).json(err);
@@ -9,6 +10,8 @@ router.get("/", (req, res) => {
     });
 });
 
+
+// CREAR UN PRODUCTO
 router.post("/", (req, res) => {
     const { nombre_producto, descripcion_producto, puntos_requeridos, stock_producto, id_catalogo } = req.body;
 
@@ -25,4 +28,8 @@ router.post("/", (req, res) => {
         });
 });
 
+
+//MODIFICAR PRODUCTO
+
+//ELIMINAR PRODUCTO
 module.exports = router;

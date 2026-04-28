@@ -2,42 +2,88 @@ const express = require("express");
 const router = express.Router();
 const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
-// GET
-router.get("/", (req, res) => {
-    const query = `
-        SELECT a.*, ar.nombre_area
-        FROM Actividad a
-        JOIN Area ar ON a.id_area = ar.id_area
+
+// GET -- OBTENER LAS ACTIVIDADES
+router.get("/", (request, response) => {
+    const sql = `
+        SELECT 
+            act.id_actividad,
+            act.nombre_actividad,
+            act.fecha_actividad,
+            act.localizacion_actividad,
+            act.puntos_actividad,
+            act.id_area,
+            ar.nombre_area
+        FROM actividad act
+        JOIN area ar ON act.id_area = ar.id_area
     `;
-    db.query(query, (err, results) => {
-        if (err) return res.status(500).json(err);
-        res.json(results);
+
+    db.query(sql, (error, results) => {
+        if (error) {
+            return response.status(500).json(error);
+        }
+        response.json(results);
     });
 });
 
-// POST
-router.post("/", (req, res) => {
-    const { nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area } = req.body;
 
-    const query = `
+
+// POST -- CREAR UNA ACTIVIDAD
+router.post("/", (request, response) => {
+    const { nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area } = request.body;
+
+    const sql = `
         INSERT INTO Actividad 
         (nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area)
         VALUES (?, ?, ?, ?, ?)
     `;
 
-    db.query(query, [nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area],
-        (err) => {
-            if (err) return res.status(500).json(err);
-            res.json({ mensaje: "Actividad creada" });
+    db.query(sql, [nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area],
+        (error) => {
+            if (error) {
+               return response.status(500).json(error);
+            }
+            response.json({ mensaje: "Actividad creada" });
         });
 });
 
-// DELETE
-router.delete("/:id", (req, res) => {
-    db.query("DELETE FROM Actividad WHERE id_actividad = ?", [req.params.id],
-        (err) => {
-            if (err) return res.status(500).json(err);
-            res.json({ mensaje: "Actividad eliminada" });
+
+//PUT - EDITAR UNA ACTIVIDAD
+router.put("/:id", (request, response) => {
+    const id = request.params.id;
+    const {nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area} = request.body;
+    
+    const sql = `
+        UPDATE actividad 
+        SET 
+            nombre_actividad = ?,
+            fecha_actividad = ?,
+            localizacion_actividad = ?,
+            puntos_actividad = ?,
+            id_area = ?
+        WHERE id_actividad = ?
+    ` ;
+
+    db.query(sql, [nombre_actividad, fecha_actividad, localizacion_actividad, puntos_actividad, id_area, id],
+        (error) => {
+            if(error){
+                return response.status(500).json(error);
+            }
+            response.json({mensaje: "Actividad modificada correctamente"});
+            
+        }
+    )
+});
+
+
+// DELETE - ELIMINAR UNA ACTIVIDAD
+router.delete("/:id", (request, response) => {
+    db.query("DELETE FROM actividad WHERE id_actividad = ?", [request.params.id],
+        error => {
+            if (error) {
+                return response.status(500).json(error);
+            }
+            response.json({ mensaje: "Actividad eliminada" });
         });
 });
 

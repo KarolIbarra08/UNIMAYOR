@@ -1,7 +1,8 @@
 .filtros-bar { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; display: flex; gap: 20px; margin-bottom: 25px; }
 .filtro-item { flex: 1; display: flex; flex-direction: column; gap: 5px; }
 .filtro-item label { font-size: 0.8rem; font-weight: 600; }
-.charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; }
+.dashboard-charts,
+.charts-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(420px,1fr)); gap:25px; width:100%; }
 .chart-card { background: #fff; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; }
 .chart-card h4 { font-size: 0.9rem; margin-bottom: 15px; color: #1a1a1a; }
 @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } .filtros-bar { flex-direction: column; } }

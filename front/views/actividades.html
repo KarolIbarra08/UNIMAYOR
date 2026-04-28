@@ -1,121 +1,213 @@
-<div class="view-container">
-    <div class="view-header">
-        <div class="header-titles">
-            <h1 class="main-title">Actividades Institucionales</h1>
-            <p class="sub-title">Gestione las actividades de bienestar institucional</p>
-        </div>
-        <button id="btn-nueva-actividad" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nueva Actividad
-        </button>
-    </div>
+<section class="view-container">
 
-    <div class="table-card">
-        <div class="card-header">
-            <i class="fa-regular fa-calendar-days icon-blue"></i>
-            <span>Listado de Actividades</span>
+    <!-- Encabezado módulo -->
+    <header class="view-header">
+
+        <div class="header-titles">
+            <h1 class="main-title">
+                Actividades Institucionales
+            </h1>
+
+            <p class="sub-title">
+                Gestione las actividades de bienestar institucional
+            </p>
         </div>
-        
-        <div class="table-responsive">
+
+        <button id="btn-nueva-actividad" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+
+            Nueva Actividad
+        </button>
+    </header>
+
+
+    <!-- listado -->
+    <section class="table-card">
+
+        <header class="card-header">
+            <i class="fa-regular fa-calendar-days icon-blue"></i>
+
+            <span>
+                Listado de Actividades
+            </span>
+        </header>
+
+
+        <section class="table-responsive">
+
             <table class="data-table">
+
                 <thead>
                     <tr>
                         <th>Actividad</th>
                         <th>Fecha</th>
-                        <th>Area</th>
-                        <th>Localizacion</th>
+                        <th>Área</th>
+                        <th>Localización</th>
                         <th>Puntos</th>
                         <th>Acciones</th>
                     </tr>
                 </thead>
-                <tbody id="tabla-actividades-body">
-                    </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-<div class="modal-overlay" id="modal-nueva-actividad">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-act"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-header">
-            <h3>Nueva Actividad</h3>
-            <p>Ingrese los detalles de la nueva actividad</p>
-        </div>
-        <form id="form-actividad">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Nombre de la Actividad</label>
-                    <input type="text" id="act-nombre" placeholder="Ej: Torneo de Fútbol" required>
-                </div>
-                <div class="form-group">
-                    <label>Fecha</label>
-                    <input type="date" id="act-fecha" required>
-                </div>
-                <div class="form-group">
-                    <label>Área Estratégica</label>
-                    <select id="act-area" required>
-                        <option value="" disabled selected>Seleccione un área</option>
-                        </select>
-                </div>
-                <div class="form-group">
-                    <label>Puntos</label>
-                    <input type="number" id="act-puntos" value="0" min="0" required>
-                </div>
-                <div class="form-group full-width">
-                    <label>Ubicación</label>
-                    <input type="text" id="act-ubicacion" placeholder="Ej: Auditorio Central" required>
-                </div>
-                <div class="form-group full-width">
-                    <label>Descripción</label>
-                    <textarea id="act-desc" placeholder="Describa la actividad" rows="2" required></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-act">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Crear</button>
-            </div>
-        </form>
-    </div>
-</div>
 
-<div class="modal-overlay" id="modal-editar-actividad">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-edit-act"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-header">
-            <h3>Editar Actividad</h3>
-            <p>Modifique los datos de la actividad</p>
-        </div>
-        <form id="form-editar-actividad">
-            <input type="hidden" id="edit-act-id">
-            <div class="form-grid">
-                <div class="form-group">
-                    <label>Nombre de la Actividad</label>
-                    <input type="text" id="edit-act-nombre" required>
-                </div>
-                <div class="form-group">
-                    <label>Fecha</label>
-                    <input type="date" id="edit-act-fecha" required>
-                </div>
-                <div class="form-group">
-                    <label>Área Estratégica</label>
-                    <select id="edit-act-area" required></select>
-                </div>
-                <div class="form-group">
-                    <label>Puntos</label>
-                    <input type="number" id="edit-act-puntos" min="0" required>
-                </div>
-                <div class="form-group full-width">
-                    <label>Ubicación</label>
-                    <input type="text" id="edit-act-ubicacion" required>
-                </div>
-                <div class="form-group full-width">
-                    <label>Descripción</label>
-                    <textarea id="edit-act-desc" rows="2" required></textarea>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-edit-act">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-            </div>
-        </form>
-    </div>
-</div>
+                <tbody id="tabla-actividades-body">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </section>
+
+    <section class="modal-overlay" id="modal-nueva-actividad">
+        <section class="modal-content">
+            <button class="btn-close-modal" id="btn-cerrar-x-act">
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <header class="modal-header">
+                <h3>
+                    Nueva Actividad
+                </h3>
+
+                <p>
+                    Ingrese los detalles de la actividad
+                </p>
+            </header>
+
+            <form id="form-actividad">
+                <section class="form-grid">
+                    <section class="form-group">
+                        <label>
+                            Nombre de la Actividad
+                        </label>
+
+                        <input id="act-nombre" type="text" placeholder="Nombre" required>
+                    </section>
+
+                    <section class="form-group">
+                        <label>
+                            Fecha
+                        </label>
+                        <input id="act-fecha" type="date" required>
+
+                    </section>
+
+                    <section class="form-group">
+                        <label>
+                            Área
+                        </label>
+                        <select id="act-area" required>
+
+                        </select>
+                    </section>
+
+                    <section class="form-group">
+                        <label>
+                            Puntos
+                        </label>
+                        <input id="act-puntos" type="number" required>
+
+                    </section>
+
+                    <section class="form-group full-width">
+                        <label>
+                            Ubicación
+                        </label>
+                        <input id="act-ubicacion" type="text" required>
+
+                    </section>
+
+                    <section class="form-group full-width">
+                        <label>
+                            Descripción
+                        </label>
+                        <textarea id="act-desc" rows="3" required> </textarea>
+
+                    </section>
+                </section>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-cancel" id="btn-cancelar-act">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Crear
+                    </button>
+                </footer>
+
+            </form>
+        </section>
+    </section>
+
+
+    <section class="modal-overlay" id="modal-editar-actividad">
+        <section class="modal-content">
+            <button class="btn-close-modal" id="btn-cerrar-x-edit-act">
+                <i class="fa-solid fa-xmark"></i>
+
+            </button>
+
+            <header class="modal-header">
+                <h3>Editar Actividad</h3>
+                <p>
+                    Modifique los datos de la actividad
+                </p>
+            </header>
+
+            <form id="form-editar-actividad">
+                <input type="hidden" id="edit-act-id">
+                <section class="form-grid">
+
+                    <section class="form-group">
+                        <label>Nombre de la Actividad</label>
+                        <input id="edit-act-nombre" type="text" required>
+
+                    </section>
+
+                    <section class="form-group">
+                        <label>Fecha</label>
+                        <input id="edit-act-fecha" type="date" required>
+
+                    </section>
+
+                    <section class="form-group">
+                        <label>Área</label>
+                        <select id="edit-act-area" required></select>
+
+                    </section>
+
+                    <section class="form-group">
+                        <label>Puntos</label>
+                        <input id="edit-act-puntos" type="number" required>
+
+                    </section>
+
+                    <section class="form-group full-width">
+                        <label>Ubicación</label>
+                        <input id="edit-act-ubicacion" type="text" required>
+                        
+                    </section>
+
+                    <section class="form-group full-width">
+                        <label>Descripción</label>
+                        <textarea id="edit-act-desc" rows="3" required></textarea>
+
+                    </section>
+                </section>
+
+                <footer class="modal-footer">
+                    <button type="button" class="btn-cancel" id="btn-cancelar-edit-act">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary">
+                        Guardar Cambios
+                    </button>
+                </footer>
+            </form>
+        </section>
+        
+    </section>
+</section>

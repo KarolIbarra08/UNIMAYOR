@@ -4,9 +4,8 @@ async function inicializarVistaCatalogo() {
     await obtenerProductosDesdeAPI();
     renderizarProductos();
 
-    // ==========================================
-    // MODAL: CREAR
-    // ==========================================
+
+    // MODAL CREAR PRODUCTO
     const modalCrear = document.getElementById('modal-nuevo-producto');
     const formCrear = document.getElementById('form-producto');
 
@@ -32,9 +31,8 @@ async function inicializarVistaCatalogo() {
         cerrarModalCrear();
     });
 
-    // ==========================================
-    // MODAL: EDITAR
-    // ==========================================
+
+    //MODAL EDITAR PRODUCTO
     const modalEditar = document.getElementById('modal-editar-producto');
     const formEditar = document.getElementById('form-editar-producto');
 
@@ -57,10 +55,8 @@ async function inicializarVistaCatalogo() {
     });
 }
 
-// ==========================================
-// COMUNICACIÓN CON LA API
-// ==========================================
 
+// OBTENER PRODUCTO
 async function obtenerProductosDesdeAPI() {
     try {
         const respuesta = await fetch('http://localhost:3000/api/productos');
@@ -68,6 +64,8 @@ async function obtenerProductosDesdeAPI() {
     } catch (error) { console.error("Error cargando productos:", error); }
 }
 
+
+//CREAR PRODUCTO
 async function crearProductoEnAPI(datos) {
     try {
         const respuesta = await fetch('http://localhost:3000/api/productos', {
@@ -82,6 +80,8 @@ async function crearProductoEnAPI(datos) {
     } catch (error) { console.error("Error creando:", error); }
 }
 
+
+//ACTUALIZAR PRODUCTO
 async function actualizarProductoEnAPI(id, datos) {
     try {
         const respuesta = await fetch(`http://localhost:3000/api/productos/${id}`, {
@@ -96,6 +96,8 @@ async function actualizarProductoEnAPI(id, datos) {
     } catch (error) { console.error("Error actualizando:", error); }
 }
 
+
+//ELIMINAR PRODUCTO
 window.eliminarProducto = async function(id) {
     if (confirm('¿Desea eliminar este producto del catálogo?')) {
         try {
@@ -121,16 +123,15 @@ window.editarProducto = function(id) {
     }
 }
 
-// ==========================================
-// RENDERIZADO VISUAL
-// ==========================================
+
+// VISUALIZACION
 function renderizarProductos() {
     const container = document.getElementById('catalogo-container');
     if (!container) return;
     container.innerHTML = '';
 
     if (catalogoData.length === 0) {
-        container.innerHTML = '<p style="color:#666; grid-column: 1 / -1;">No hay productos en el catálogo. ¡Agrega uno nuevo!</p>';
+        container.innerHTML = '<p style="color:#666; grid-column: 1 / -1; padding: 15px;" >  No hay productos en el catálogo. ¡Agrega uno nuevo!</p>';
         return;
     }
 
@@ -151,7 +152,7 @@ function renderizarProductos() {
                         <i class="fa-regular fa-pen-to-square"></i> Editar
                     </button>
                     <button class="btn-outline" style="color: #dc3545; flex-grow: 0; width: 40px;" onclick="eliminarProducto(${prod.id_producto})">
-                        <i class="fa-regular fa-trash-can"></i>
+                        <i class="fa-regular fa-trash-can"></i> Eliminar
                     </button>
                 </div>
             </div>

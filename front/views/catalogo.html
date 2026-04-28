@@ -1,81 +1,164 @@
-<div class="view-container">
-    <div class="view-header">
+<section class="view-container">
+
+    <header class="view-header">
         <div class="header-titles">
-            <h1 class="main-title">Catálogo de Beneficios</h1>
-            <p class="sub-title">Gestione los productos y beneficios disponibles para redención</p>
-        </div>
-        <button id="btn-nuevo-producto" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Nuevo Producto</button>
-    </div>
+            <h1 class="main-title">
+                Catálogo de Beneficios
+            </h1>
 
-    <div class="catalogo-grid" id="catalogo-container">
+            <p class="sub-title">
+                Gestione los productos y beneficios disponibles para redención
+            </p>
         </div>
-</div>
 
-<div class="modal-overlay" id="modal-nuevo-producto">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-prod"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-header">
-            <h3>Nuevo Producto</h3>
-            <p>Añada un beneficio al catálogo institucional</p>
-        </div>
+        <button id="btn-nuevo-producto" class="btn btn-primary">
+            <i class="fa-solid fa-plus"></i>
+
+            Nuevo Producto
+        </button>
+    </header>
+
+    <section class="table-card">
+        <header class="card-header">
+            <i class="fa-solid fa-bag-shopping icon-blue"></i>
+
+            <span>
+                Catálogo Institucional
+            </span>
+
+        </header>
+
+        <section class="catalogo-grid" id="catalogo-container">
+
+        </section>
+    </section>
+</section>
+
+
+<section class="modal-overlay" id="modal-nuevo-producto">
+    <section class="modal-content">
+        <button class="btn-close-modal" id="btn-cerrar-x-prod">
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <header class="modal-header">
+            <h3>
+                Nuevo Producto
+            </h3>
+            <p>
+                Añada un beneficio al catálogo institucional
+            </p>
+        </header>
+
         <form id="form-producto">
-            <div class="form-grid">
+            <section class="form-grid">
                 <div class="form-group full-width">
                     <label>Nombre del Producto</label>
                     <input type="text" id="prod-nombre" placeholder="Ej: Morral Deportivo" required>
+
                 </div>
+
+
                 <div class="form-group">
                     <label>Costo en Puntos</label>
-                    <input type="number" id="prod-puntos" min="1" placeholder="Ej: 800" required>
+                    <input type="number" id="prod-puntos" min="1" required>
+
                 </div>
+
+
                 <div class="form-group">
                     <label>Stock Disponible</label>
                     <input type="number" id="prod-stock" min="0" value="10" required>
+
                 </div>
+
+
                 <div class="form-group full-width">
                     <label>Descripción</label>
-                    <textarea id="prod-desc" placeholder="Detalles del producto" rows="2" required></textarea>
+                    <textarea id="prod-desc" rows="2" required></textarea>
+
                 </div>
-            </div>
+            </section>
+
+
+
             <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-prod">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Crear Producto</button>
+                <button type="button" class="btn-cancel" id="btn-cancelar-prod">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Crear Producto
+                </button>
+
             </div>
         </form>
-    </div>
-</div>
 
-<div class="modal-overlay" id="modal-editar-producto">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-edit-prod"><i class="fa-solid fa-xmark"></i></button>
-        <div class="modal-header">
-            <h3>Editar Producto</h3>
-            <p>Modifique los detalles o el stock del beneficio</p>
-        </div>
+    </section>
+</section>
+
+
+<section class="modal-overlay" id="modal-editar-producto">
+
+    <section class="modal-content">
+        <button class="btn-close-modal" id="btn-cerrar-x-edit-prod">
+            <i class="fa-solid fa-xmark"></i>
+
+        </button>
+
+        <header class="modal-header">
+            <h3>
+                Editar Producto
+            </h3>
+            <p>
+                Modifique los detalles o el stock del beneficio
+            </p>
+        </header>
+
         <form id="form-editar-producto">
             <input type="hidden" id="edit-prod-id">
-            <div class="form-grid">
+
+            <section class="form-grid">
                 <div class="form-group full-width">
                     <label>Nombre del Producto</label>
                     <input type="text" id="edit-prod-nombre" required>
+
                 </div>
+
+
                 <div class="form-group">
                     <label>Costo en Puntos</label>
                     <input type="number" id="edit-prod-puntos" min="1" required>
+
                 </div>
+
+
                 <div class="form-group">
                     <label>Stock Disponible</label>
                     <input type="number" id="edit-prod-stock" min="0" required>
+
                 </div>
+
+
                 <div class="form-group full-width">
                     <label>Descripción</label>
                     <textarea id="edit-prod-desc" rows="2" required></textarea>
+                
                 </div>
-            </div>
+            </section>
+
+            
             <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-edit-prod">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                <button type="button" class="btn-cancel" id="btn-cancelar-edit-prod">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn btn-primary">
+                    Guardar Cambios
+                </button>
             </div>
         </form>
-    </div>
-</div>
+        
+    </section>
+</section>

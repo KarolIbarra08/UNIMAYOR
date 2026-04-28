@@ -48,9 +48,7 @@ async function inicializarVistaRedencion() {
     }
 }
 
-// ==========================================
-// COMUNICACIÓN CON LA API
-// ==========================================
+
 
 async function cargarSelectsDeRedencion() {
     try {
@@ -107,9 +105,7 @@ async function procesarRedencionEnAPI(datos) {
     }
 }
 
-// ==========================================
 // RENDERIZADO VISUAL
-// ==========================================
 function renderizarTablaRedencion() {
     const tbody = document.getElementById('tabla-redencion-body');
     if (!tbody) return;

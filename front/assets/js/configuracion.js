@@ -4,9 +4,8 @@ async function inicializarVistaConfiguracion() {
     await obtenerUsuariosDesdeAPI();
     renderizarTablaUsuarios();
 
-    // ==========================================
-    // MODAL: CREAR USUARIO
-    // ==========================================
+
+    // MODAL CREAR USUARIO
     const modalCrear = document.getElementById('modal-nuevo-usuario');
     const formCrear = document.getElementById('form-usuario');
 
@@ -32,9 +31,7 @@ async function inicializarVistaConfiguracion() {
         cerrarModalCrear();
     });
 
-    // ==========================================
-    // MODAL: EDITAR USUARIO
-    // ==========================================
+    // MODAL EDITAR USUARIO
     const modalEditar = document.getElementById('modal-editar-usuario');
     const formEditar = document.getElementById('form-editar-usuario');
 
@@ -56,10 +53,8 @@ async function inicializarVistaConfiguracion() {
     });
 }
 
-// ==========================================
-// COMUNICACIÓN CON LA API
-// ==========================================
 
+//OBTENER USUARIOS
 async function obtenerUsuariosDesdeAPI() {
     try {
         const respuesta = await fetch('http://localhost:3000/api/usuarios');
@@ -119,9 +114,7 @@ window.editarUsuario = function(id) {
     }
 }
 
-// ==========================================
 // RENDERIZADO VISUAL
-// ==========================================
 function renderizarTablaUsuarios() {
     const tbody = document.getElementById('tabla-usuarios-body');
     if (!tbody) return;

@@ -29,22 +29,22 @@ async function inicializarVistaPuntos() {
     }
 }
 
-// ==========================================
-// COMUNICACIÓN CON LA API
-// ==========================================
 
+//CARGAR SELECTS PUNTOS Y ESTUDIANTES
 async function cargarSelectsDePuntos() {
     try {
         // Aprovechamos las rutas que ya existen
         const resEst = await fetch('http://localhost:3000/api/estudiantes');
         const estudiantes = await resEst.json();
         let estHTML = '<option value="" disabled selected>Seleccione estudiante</option>';
+        
         estudiantes.forEach(e => estHTML += `<option value="${e.id_estudiante}">${e.nombre}</option>`);
         document.getElementById('select-puntos-estudiante').innerHTML = estHTML;
 
         const resAct = await fetch('http://localhost:3000/api/actividades');
         const actividades = await resAct.json();
         let actHTML = '<option value="" disabled selected>Seleccione actividad</option>';
+       
         actividades.forEach(a => actHTML += `<option value="${a.id_actividad}">${a.nombre}</option>`);
         document.getElementById('select-puntos-actividad').innerHTML = actHTML;
     } catch (error) { console.error("Error cargando selects:", error); }
@@ -52,14 +52,14 @@ async function cargarSelectsDePuntos() {
 
 async function obtenerHistorialDesdeAPI() {
     try {
-        const respuesta = await fetch('http://localhost:3000/api/puntos');
+        const respuesta = await fetch('http://localhost:3000/criterios');
         historialPuntosData = await respuesta.json(); 
     } catch (error) { console.error("Error:", error); }
 }
 
 async function asignarPuntosEnAPI(datos) {
     try {
-        const respuesta = await fetch('http://localhost:3000/api/puntos', {
+        const respuesta = await fetch('http://localhost:3000/criterios', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(datos)
@@ -72,9 +72,7 @@ async function asignarPuntosEnAPI(datos) {
     } catch (error) { console.error("Error asignando puntos:", error); }
 }
 
-// ==========================================
 // RENDERIZADO VISUAL
-// ==========================================
 function renderizarTablaPuntos() {
     const tbody = document.getElementById('tabla-puntos-body');
     if (!tbody) return;
@@ -82,9 +80,9 @@ function renderizarTablaPuntos() {
 
     historialPuntosData.forEach(item => {
         // Determinar tamaño de la píldora azul según los puntos
-        let tamañoPildora = 'corto';
-        if(item.puntos_obtenidos >= 150) tamañoPildora = 'medio';
-        if(item.puntos_obtenidos >= 200) tamañoPildora = 'largo';
+        let criterio = 'corto';
+        if(item.puntos_obtenidos >= 150) criterio = 'medio';
+        if(item.puntos_obtenidos >= 200) criterio = 'largo';
 
         const fechaCorta = item.fecha ? item.fecha.split('T')[0] : '';
 

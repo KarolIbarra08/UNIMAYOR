@@ -1,94 +1,52 @@
+<section class="view-container">
 
-<div class="view-container">
-    <div class="view-header">
+    <header class="view-header">
+
         <div class="header-titles">
-            <h1 class="main-title">Áreas Estratégicas</h1>
-            <p class="sub-title">Gestione las áreas estratégicas del programa institucional</p>
-        </div>
-        <button id="btn-nueva-area" class="btn btn-primary">
-            <i class="fa-solid fa-plus"></i> Nueva Área
-        </button>
-    </div>
+            <h1 class="main-title">
+                Áreas Estratégicas
+            </h1>
 
-    <div class="table-card">
-        <div class="card-header">
-            <i class="fa-solid fa-bullseye icon-blue"></i>
-            <span>Listado de Áreas Estratégicas</span>
+            <p class="sub-title">
+                Consulte las áreas estratégicas del programa institucional
+            </p>
         </div>
-        
+
+    </header>
+
+
+    <article class="table-card">
+        <header class="card-header">
+            <i class="fa-solid fa-bullseye icon-blue"></i>
+
+            <span>
+                Listado de Áreas Estratégicas
+            </span>
+
+        </header>
+
+
         <div class="table-responsive">
             <table class="data-table">
+
                 <thead>
                     <tr>
                         <th>Nombre del Área</th>
                         <th>Objetivo</th>
                         <th>Línea Estratégica</th>
-                        <th>Acciones</th>
+                        <th>Observación</th>
                     </tr>
                 </thead>
+
                 <tbody id="tabla-areas-body">
-                    </tbody>
+                    <!-- aqui se pone la tabla con los datos traidos del api o base de datos-->
+
+                </tbody>
+
             </table>
-        </div>
-    </div>
-</div>
-<div class="modal-overlay" id="modal-nueva-area">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x"><i class="fa-solid fa-xmark"></i></button>
-        
-        <div class="modal-header">
-            <h3>Nueva Área Estratégica</h3>
-            <p>Ingrese los detalles de la nueva área del programa</p>
+
         </div>
 
-        <form id="form-area">
-            <div class="form-grid">
-                <div class="form-group full-width">
-                    <label>Nombre del Área</label>
-                    <input type="text" id="input-nombre-area" placeholder="Ej: Tecnología e Innovación" required>
-                </div>
-                
-                <div class="form-group full-width">
-                    <label>Descripción</label>
-                    <textarea id="input-desc-area" placeholder="Describa el objetivo principal" rows="3" required></textarea>
-                </div>
-            </div>
+    </article>
 
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-area">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Crear</button>
-            </div>
-        </form>
-    </div>
-</div>
-<div class="modal-overlay" id="modal-editar-area">
-    <div class="modal-content">
-        <button class="btn-close-modal" id="btn-cerrar-x-editar"><i class="fa-solid fa-xmark"></i></button>
-        
-        <div class="modal-header">
-            <h3>Editar Área Estratégica</h3>
-            <p>Modifique los detalles del área seleccionada</p>
-        </div>
-
-        <form id="form-editar-area">
-            <input type="hidden" id="input-edit-id-area">
-
-            <div class="form-grid">
-                <div class="form-group full-width">
-                    <label>Nombre del Área</label>
-                    <input type="text" id="input-edit-nombre-area" required>
-                </div>
-                
-                <div class="form-group full-width">
-                    <label>Descripción</label>
-                    <textarea id="input-edit-desc-area" rows="3" required></textarea>
-                </div>
-            </div>
-
-            <div class="modal-footer">
-                <button type="button" class="btn-cancel" id="btn-cancelar-editar-area">Cancelar</button>
-                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-            </div>
-        </form>
-    </div>
-</div>
+</section>

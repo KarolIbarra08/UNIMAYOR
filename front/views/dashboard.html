@@ -1,46 +1,107 @@
-<div class="view-header">
-    <h2 style="font-size: 2.5rem; font-weight: 800; color: #000; margin-bottom: 5px;">Dashboard</h2>
-    <p style="color: #4a4a4a; font-size: 1.1rem;">Bienvenido al panel de control de UNIMAYOR Conecta y Crece</p>
-</div>
+<section class="view-container">
 
-<div class="dashboard-cards">
-    <div class="card stat-card">
-        <div class="stat-info">
-            <span class="stat-title">Actividades Registradas</span>
-            <h3 class="stat-value" id="dash-act">0</h3>
-            <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Actualizado</span>
-        </div>
-        <div class="stat-icon blue"><i class="fa-solid fa-chart-line"></i></div>
-    </div>
-    <div class="card stat-card">
-        <div class="stat-info">
-            <span class="stat-title">Participaciones Estudiantiles</span>
-            <h3 class="stat-value" id="dash-part">0</h3>
-            <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Actualizado</span>
-        </div>
-        <div class="stat-icon green"><i class="fa-solid fa-users"></i></div>
-    </div>
-    <div class="card stat-card">
-        <div class="stat-info">
-            <span class="stat-title">Puntos Asignados</span>
-            <h3 class="stat-value" id="dash-pts">0</h3>
-            <span class="stat-trend positive"><i class="fa-solid fa-arrow-trend-up"></i> Actualizado</span>
-        </div>
-        <div class="stat-icon yellow"><i class="fa-solid fa-award"></i></div>
-    </div>
-</div>
+    <header class="view-header">
+        <h1 class="main-title">
+            Dashboard
+        </h1>
+        <p class="sub-title">
+            Bienvenido al panel de control de UNIMAYOR Conecta y Crece
+        </p>
 
-<div class="dashboard-charts">
-    <div class="card chart-card">
-        <h4>Evolución de Participación (Últimos días)</h4>
-        <div style="height: 250px; position: relative;">
-            <canvas id="chart-evolucion"></canvas>
-        </div>
-    </div>
-    <div class="card chart-card">
-        <h4>Puntos Entregados por Área Estratégica</h4>
-        <div style="height: 250px; position: relative;">
-            <canvas id="chart-puntos-area"></canvas>
-        </div>
-    </div>
-</div>
+    </header>
+
+    <section class="dashboard-cards">
+        <article class="card stat-card">
+            <div class="stat-info">
+
+                <span class="stat-title">
+                    Actividades Registradas
+                </span>
+
+                <h3 class="stat-value" id="dash-act">
+                    0
+                </h3>
+
+                <span class="stat-trend positive">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    Actualizado
+                </span>
+            </div>
+
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-chart-line"></i>
+            </div>
+
+        </article>
+
+        <article class="card stat-card">
+            <div class="stat-info">
+                <span class="stat-title">
+                    Participaciones Estudiantiles
+                </span>
+
+                <h3 class="stat-value" id="dash-part">
+                    0
+                </h3>
+
+                <span class="stat-trend positive">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    Actualizado
+                </span>
+            </div>
+
+            <div class="stat-icon green">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+        </article>
+
+        <article class="card stat-card">
+            <div class="stat-info">
+                <span class="stat-title">
+                    Puntos Asignados
+                </span>
+
+                <h3 class="stat-value" id="dash-pts">
+                    0
+                </h3>
+
+                <span class="stat-trend positive">
+                    <i class="fa-solid fa-arrow-trend-up"></i>
+
+                    Actualizado
+                </span>
+            </div>
+
+            <div class="stat-icon yellow">
+                <i class="fa-solid fa-award"></i>
+            </div>
+
+        </article>
+    </section>
+
+    <section class="dashboard-charts">
+        <article class="card chart-card">
+            <h4>
+                Evolución de Participación (Últimos días)
+            </h4>
+            <div style="height:250px; position:relative;">
+                <canvas id="chart-evolucion"></canvas>
+
+            </div>
+        </article>
+
+        <article class="card chart-card">
+            <h4>
+                Puntos Entregados por Área Estratégica
+            </h4>
+            <div style="height:250px; position:relative;">
+                <canvas id="chart-puntos-area"></canvas>
+
+            </div>
+        </article>
+    </section>
+
+</section>

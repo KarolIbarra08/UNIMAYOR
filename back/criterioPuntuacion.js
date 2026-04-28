@@ -25,4 +25,8 @@ router.post("/", (req, res) => {
         });
 });
 
+
+//MODFICAR CRITERIO
+
+//ELIMINAR CRITERIO
 module.exports = router;

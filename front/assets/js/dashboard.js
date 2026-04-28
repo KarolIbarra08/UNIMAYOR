@@ -3,7 +3,7 @@ let chartPuntosArea = null;
 
 async function inicializarVistaDashboard() {
     try {
-        // 1. CARGAR LAS 3 TARJETAS NUMÉRICAS
+        // CARGAR LAS 3 TARJETAS NUMÉRICAS
         const resStats = await fetch('http://localhost:3000/api/dashboard/stats');
         const stats = await resStats.json();
         
@@ -11,7 +11,7 @@ async function inicializarVistaDashboard() {
         document.getElementById('dash-part').innerText = stats.participaciones;
         document.getElementById('dash-pts').innerText = stats.puntos;
 
-        // 2. CARGAR GRÁFICO DE LÍNEAS (Evolución)
+        // CARGAR GRÁFICO DE LÍNEAS (Evolución)
         const resEvo = await fetch('http://localhost:3000/api/dashboard/evolucion');
         const dataEvo = await resEvo.json();
         
@@ -35,7 +35,7 @@ async function inicializarVistaDashboard() {
             options: { responsive: true, maintainAspectRatio: false }
         });
 
-        // 3. CARGAR GRÁFICO DE BARRAS (Puntos por Área)
+        // CARGAR GRÁFICO DE BARRAS (Puntos por Área)
         const resPuntos = await fetch('http://localhost:3000/api/dashboard/puntos-area');
         const dataPuntos = await resPuntos.json();
         

@@ -22,7 +22,7 @@
 
 .cell-nombre { font-weight: 700; color: #1a1a1a; }
 .cell-objetivo { color: #6c757d; font-size: 0.95rem; }
-.pill-blue { display: inline-block; width: 80px; height: 24px; background-color: #004fb6; border-radius: 12px; }
+.pill-blue { display: inline-block; width: 80px; height: 24px; background-color: #004fb6; border-radius: 12px; color: white; text-align: center; }
 
 .cell-acciones { display: flex; gap: 12px; }
 .btn-icon { background: none; border: none; cursor: pointer; font-size: 1.1rem; transition: transform 0.2s; }

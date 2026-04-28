@@ -5,9 +5,7 @@ async function inicializarVistaReportes() {
     await cargarGraficoAreas();
 }
 
-// ==========================================
-// 1. CARGAR TABLA DE RANKING
-// ==========================================
+// CARGAR TABLA DE RANKING
 async function cargarRankingEstudiantes() {
     try {
         const respuesta = await fetch('http://localhost:3000/api/reportes/ranking-estudiantes');
@@ -39,9 +37,7 @@ async function cargarRankingEstudiantes() {
     }
 }
 
-// ==========================================
-// 2. DIBUJAR GRÁFICO CON CHART.JS
-// ==========================================
+// DIBUJAR GRÁFICO CON CHART.JS
 async function cargarGraficoAreas() {
     try {
         const respuesta = await fetch('http://localhost:3000/api/reportes/actividades-area');

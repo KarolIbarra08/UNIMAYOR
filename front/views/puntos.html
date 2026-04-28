@@ -1,51 +1,95 @@
-<div class="view-container">
-    <div class="view-header">
-        <div class="header-titles">
-            <h1 class="main-title">Gestion de Puntos</h1>
-            <p class="sub-title">Asigne puntos a estudiantes por su participación en actividades</p>
-        </div>
-    </div>
+<section class="view-container">
 
-    <div class="puntos-grid">
-        <div class="card form-card">
-            <div class="card-header bg-white">
+    <header class="view-header">
+        <div class="header-titles">
+            <h1 class="main-title">
+                Gestión de Puntos
+            </h1>
+            <p class="sub-title">
+                Asigne puntos a estudiantes por su participación en actividades
+            </p>
+        </div>
+    </header>
+
+    <section class="puntos-grid">
+
+        <section class="card form-card">
+            <header class="card-header bg-white">
                 <i class="fa-solid fa-plus icon-blue"></i>
-                <span>Asignar Puntos</span>
-            </div>
+                <span>
+                    Asignar Puntos
+                </span>
+            </header>
+
             <form id="form-puntos" class="puntos-form">
                 <div class="form-group">
-                    <label>Buscar Estudiante</label>
-                    <select id="select-puntos-estudiante" class="form-control" required></select>
-                </div>
-                
-                <div class="form-group">
-                    <label>Actividad</label>
-                    <select id="select-puntos-actividad" class="form-control" required></select>
-                </div>
-                
-                <div class="form-group">
-                    <label>Criterio de Puntuación</label>
-                    <select id="select-puntos-criterio" class="form-control" required>
-                        <option value="" disabled selected>Seleccione criterio</option>
-                        <option value="50">Asistencia (+50 pts)</option>
-                        <option value="150">Participación Activa (+150 pts)</option>
-                        <option value="200">Liderazgo (+200 pts)</option>
-                        <option value="250">Organizador (+250 pts)</option>
+                    <label>
+                        Buscar Estudiante
+                    </label>
+                    <select id="select-puntos-estudiante" class="form-control" required>
+
                     </select>
                 </div>
-                
-                <button type="submit" class="btn btn-submit-form" style="background-color: #6fa8dc;">
-                    <i class="fa-solid fa-award"></i> Asignar Puntos
-                </button>
-            </form>
-        </div>
 
-        <div class="card table-card">
-            <div class="card-header bg-white">
+
+                <div class="form-group">
+                    <label>
+                        Actividad
+                    </label>
+                    <select id="select-puntos-actividad" class="form-control" required>
+
+                    </select>
+                </div>
+
+
+                <div class="form-group">
+                    <label>
+                        Criterio de Puntuación
+                    </label>
+
+                    <select id="select-puntos-criterio" class="form-control" required>
+
+                        <option value="" disabled selected>
+                            Seleccione criterio
+                        </option>
+
+                        <option value="50">
+                            Asistencia (+50 pts)
+                        </option>
+
+                        <option value="150">
+                            Participación Activa (+150 pts)
+                        </option>
+
+                        <option value="200">
+                            Liderazgo (+200 pts)
+                        </option>
+
+                        <option value="250">
+                            Organizador (+250 pts)
+                        </option>
+
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-submit-form" style="background-color:#6fa8dc;">
+                    <i class="fa-solid fa-award"></i>
+
+                    Asignar Puntos
+                </button>
+
+            </form>
+        </section>
+
+        <section class="card table-card">
+            <header class="card-header bg-white">
                 <i class="fa-solid fa-arrow-trend-up icon-blue"></i>
-                <span>Historial de Puntos Asignados</span>
-            </div>
-            <div class="table-responsive">
+                <span>
+                    Historial de Puntos Asignados
+                </span>
+            </header>
+
+            <section class="table-responsive">
                 <table class="data-table">
                     <thead>
                         <tr>
@@ -56,9 +100,13 @@
                             <th>Fecha</th>
                         </tr>
                     </thead>
-                    <tbody id="tabla-puntos-body"></tbody>
+
+                    <tbody id="tabla-puntos-body">
+
+                    </tbody>
                 </table>
-            </div>
-        </div>
-    </div>
-</div>
+            </section>
+            
+        </section>
+    </section>
+</section>

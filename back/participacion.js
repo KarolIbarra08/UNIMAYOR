@@ -2,31 +2,60 @@ const express = require("express");
 const router = express.Router();
 const db = require("./BASEDEDATOS/conexionBaseDeDatos");
 
-router.get("/", (req, res) => {
-    const query = `
-        SELECT p.*, e.nombre_estudiante, a.nombre_actividad
-        FROM Participacion p
-        JOIN Estudiante e ON p.id_estudiante = e.id_estudiante
-        JOIN Actividad a ON p.id_actividad = a.id_actividad
+
+//GET - OBTENER ELEMENTOS PARTICIPACION
+router.get("/", (request, response) => {
+    const sql = `
+        SELECT 
+            participacion.id_participacion, 
+            participacion.fecha_participacion, 
+            participacion.tipo_participacion, 
+            estudiante.nombre_estudiante,
+            actividad.nombre_actividad
+        FROM participacion participacion
+        JOIN estudiante estudiante ON participacion.id_estudiante = estudiante.id_estudiante
+        JOIN actividad actividad ON participacion.id_actividad = actividad.id_actividad
     `;
 
-    db.query(query, (err, results) => {
-        if (err) return res.status(500).json(err);
-        res.json(results);
+    db.query(sql, (error, results) => {
+        if (error) {
+            return response.status(500).json(error);
+        }
+        response.json(results);
     });
 });
 
-router.post("/", (req, res) => {
-    const { estado_participacion, fecha_participacion, id_actividad, id_estudiante } = req.body;
+
+// REGISTRAR PARTICIPACION
+router.post("/", (request, response) => {
+    const { id_estudiante, id_actividad, fecha_participacion, tipo_participacion, } = request.body;
 
     db.query(
-        "INSERT INTO Participacion (estado_participacion, fecha_participacion, id_actividad, id_estudiante) VALUES (?, ?, ?, ?)",
-        [estado_participacion, fecha_participacion, id_actividad, id_estudiante],
-        (err) => {
-            if (err) return res.status(500).json(err);
-            res.json({ mensaje: "Participación registrada" });
+        "INSERT INTO participacion (fecha_participacion, tipo_participacion, id_actividad, id_estudiante) VALUES (?, ?, ?, ?)",
+        [fecha_participacion, tipo_participacion, id_actividad, id_estudiante],
+        
+        (error) => {
+            if (error) {
+                return response.status(500).json(error);
+
+            }
+            response.json({ mensaje: "Participación registrada" });
         }
     );
 });
 
+
+//MODIFICAR PARTICIPACION
+
+//ELIMINAR PARTICIPACION
+router.delete("/:id", (request,response) => {
+    db.query("DELETE FROM participacion WHERE id_participacion=?", [request.params.id],
+    (error) => {
+        if(error){
+            return response.status(500).json(error);
+        }
+        response.json({mensaje:"Participacion eliminada correctamente"});
+    });
+});
 module.exports = router;
+
